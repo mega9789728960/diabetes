@@ -102,3 +102,11 @@ async def predict_diabetes(data: PatientData):
 @app.get("/")
 def read_root():
     return {"status": "API is running"}
+
+# Add this at the very bottom of main.py
+if __name__ == "__main__":
+    import uvicorn
+    import os
+    # Render provides the port dynamically via the PORT environment variable
+    port = int(os.environ.get("PORT", 8000))
+    uvicorn.run("main:app", host="0.0.0.0", port=port)
